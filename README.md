@@ -49,28 +49,27 @@ mobile menu below the mobile breakpoint.
 
 The current rental information is a shared room for up to 4 people, with an
 18 sqm ground-floor room, private bathroom, common kitchen, study area, CCTV,
-Vendo WiFi, and parking. The monthly rate is PHP 1,500. A PHP 1,500 nightly
-short-term rate is displayed but its inclusions are currently struck through,
-so confirm availability and terms before publishing it as an active offer.
+Vendo WiFi, and parking. The monthly rate is PHP 1,500 per person, and the shared room accommodates up to
+4 people. Short-term stays are marked unavailable until terms and availability
+are confirmed.
 
 ### Local Image Assets
 
 The `photos/` folder currently contains these local assets:
 
 - `photos/BG-darkened.jpg` - hero background
-- `photos/CommonArea.png` - common area gallery image
-- `photos/kitchen-sink.png` - kitchen sink gallery image
+- `photos/CommonArea.webp` - optimized common area gallery image
+- `photos/kitchen-sink.webp` - optimized kitchen sink gallery image
 - `photos/room1-2.jpg` - room gallery image
 - `photos/common-kitchen.jpg` - common kitchen gallery image
 - `photos/Common area 2.jpg` - additional common-area photo
 - `photos/Garage 1.jpg` and `photos/Garage.jpg` - garage photos
 
-The current HTML uses the first four gallery assets listed above. The extra
-common-area and garage photos are available for future gallery updates. The
-balcony gallery item still uses a placeholder image URL; replace its `src`
-value in `index.html` when a final balcony photo is available. Keep image
+The gallery uses the optimized common-area and kitchen-sink WebP images, the
+room photo, the common-kitchen photo, and `Common area 2.jpg`. Keep image
 filenames and letter casing consistent, especially when deploying to a
-case-sensitive host.
+case-sensitive host. The PNG source files remain in `photos/`, but the page
+currently serves the smaller WebP versions.
 
 ## Contact Form Setup
 

@@ -1,5 +1,5 @@
 /* =============================================================
-   BAHAY AMIHAN APARTMENTS — STYLESHEET
+   CASA JAVA APARTMENTS — STYLESHEET
    Paalala: hinati ito sa mga bahagi (SECTIONS) para madali mong
    mahanap ang gusto mong baguhin. Search mo na lang ang salitang
    nasa loob ng === === para tumalon agad doon.
@@ -114,6 +114,15 @@ h1,h2,h3,p{ margin:0; }
 .btn-outline:hover{ border-color: var(--paper); }
 .btn-small{ padding:10px 18px; font-size:.85rem; }
 .btn-block{ width:100%; margin-top: 22px; }
+.btn:disabled,
+.btn[aria-disabled="true"]{
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+  background: transparent;
+  border-color: var(--line);
+  color: var(--paper-dim);
+}
 
 /* ---------- 4. HEADER / NAV ---------- */
 .site-header{
@@ -311,6 +320,9 @@ h1,h2,h3,p{ margin:0; }
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
 }
+@media (min-width: 901px){
+  .amenities-grid{ grid-template-columns: repeat(5, 1fr); }
+}
 .amenity{
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -345,6 +357,7 @@ h1,h2,h3,p{ margin:0; }
   padding: 40px;
 }
 .lightbox[hidden]{ display:none; }
+.lightbox-open{ overflow:hidden; }
 .lightbox figure{ margin:0; max-width: 900px; width:100%; }
 .lightbox img{ width:100%; border-radius:6px; }
 .lightbox figcaption{
@@ -383,6 +396,9 @@ h1,h2,h3,p{ margin:0; }
   padding: 34px 26px 26px;
   display:flex; flex-direction:column; align-items:center;
   text-align:center;
+}
+.price-card.is-unavailable{
+  background: rgba(243,239,226,.025);
 }
 .keytag-static{ transform: rotate(0deg); }
 .inclusions{ margin: 26px 0 4px; width:100%; text-align:left; }

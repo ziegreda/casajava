@@ -1,5 +1,5 @@
 /* =============================================================
-   BAHAY AMIHAN APARTMENTS — SCRIPT
+   CASA JAVA APARTMENTS — SCRIPT
    4 lang na trabaho nito: (1) mobile menu, (2) shadow ng nav
    pag nag-scroll, (3) gallery lightbox, (4) pag-send ng contact
    form. Hindi mo kailangan hawakan ito kung ayaw mo — gumagana
@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   menuToggle.addEventListener('click', () => {
     const isOpen = mainNav.classList.toggle('is-open');
     menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   });
 
   // Isara ang menu pag pumili ng link (mas maganda sa mobile UX)
@@ -22,7 +23,17 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => {
       mainNav.classList.remove('is-open');
       menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
     });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mainNav.classList.contains('is-open')) {
+      mainNav.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+      menuToggle.focus();
+    }
   });
 
   /* ---------- 2. NAV BACKGROUND ON SCROLL ---------- */
@@ -38,24 +49,37 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
+  let lastGalleryItem = null;
 
   document.querySelectorAll('.gallery-item').forEach(item => {
     item.addEventListener('click', () => {
       const img = item.querySelector('img');
+      lastGalleryItem = item;
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
       lightboxCaption.textContent = item.dataset.caption || '';
       lightbox.hidden = false;
+      document.body.classList.add('lightbox-open');
+      lightboxClose.focus();
     });
   });
 
-  const closeLightbox = () => { lightbox.hidden = true; lightboxImg.src = ''; };
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    lightboxImg.src = '';
+    document.body.classList.remove('lightbox-open');
+    if (lastGalleryItem) lastGalleryItem.focus();
+  };
   lightboxClose.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', (e) => {
     if (e.target === lightbox) closeLightbox();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    if (e.key === 'Tab' && !lightbox.hidden) {
+      e.preventDefault();
+      lightboxClose.focus();
+    }
   });
 
   /* ---------- 4. CONTACT FORM (Formspree) ----------
