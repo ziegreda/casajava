@@ -48,10 +48,10 @@ readability. The gallery uses a lightbox, and the navigation collapses into a
 mobile menu below the mobile breakpoint.
 
 The current rental information is a shared room for up to 4 people, with an
-18 sqm ground-floor room, private bathroom, common kitchen, study area, CCTV,
-Vendo WiFi, and parking. The monthly rate is PHP 1,500 per person, and the shared room accommodates up to
-4 people. Short-term stays are marked unavailable until terms and availability
-are confirmed.
+18 sqm ground-floor room, private bathroom, common kitchen, study area, laundry
+shop, CCTV, Vendo WiFi, and parking. The monthly rate is PHP 1,500 per person,
+and the shared room accommodates up to 4 people. Short-term stays are marked
+unavailable until terms and availability are confirmed.
 
 ### Local Image Assets
 
@@ -62,14 +62,16 @@ The `photos/` folder currently contains these local assets:
 - `photos/kitchen-sink.webp` - optimized kitchen sink gallery image
 - `photos/room1-2.jpg` - room gallery image
 - `photos/common-kitchen.jpg` - common kitchen gallery image
+- `photos/laundryshop.jpe` - original laundry shop photo
+- `photos/laundryshop.webp` - enhanced laundry shop gallery image
 - `photos/Common area 2.jpg` - additional common-area photo
 - `photos/Garage 1.jpg` and `photos/Garage.jpg` - garage photos
 
 The gallery uses the optimized common-area and kitchen-sink WebP images, the
-room photo, the common-kitchen photo, and `Common area 2.jpg`. Keep image
-filenames and letter casing consistent, especially when deploying to a
-case-sensitive host. The PNG source files remain in `photos/`, but the page
-currently serves the smaller WebP versions.
+room photo, common-kitchen photo, enhanced laundry shop photo, and `Common area
+2.jpg`. Keep image filenames and letter casing consistent, especially when
+deploying to a case-sensitive host. The PNG source files remain in `photos/`,
+but the page currently serves the smaller WebP versions.
 
 ## Contact Form Setup
 

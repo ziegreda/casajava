@@ -344,6 +344,7 @@ h1,h2,h3,p{ margin:0; }
   cursor: zoom-in; background:none; position:relative;
 }
 .gallery-item.span-2{ grid-column: span 2; grid-row: span 2; }
+.gallery-item.portrait{ grid-row: span 3; }
 .gallery-item img{
   width:100%; height:100%; object-fit:cover;
   transition: transform .35s ease;
@@ -492,5 +493,6 @@ h1,h2,h3,p{ margin:0; }
 
   .gallery-grid{ grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
   .gallery-item.span-2{ grid-column: span 2; grid-row: span 1; }
+  .gallery-item.portrait{ grid-row: span 2; }
   .section{ padding: 64px 0; }
 }
